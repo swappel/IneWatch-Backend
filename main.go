@@ -1,6 +1,7 @@
 package main
 
 import (
+	"IneWatch/handlers/init"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -26,6 +27,7 @@ func main() {
 	router := gin.Default()
 
 	router.GET("/albums", getAlbums)
+	router.POST("/regisKey", init.ProcessRegisKey)
 
 	router.Run("localhost:8080")
 }
